@@ -1,10 +1,10 @@
 # Diary
 
-A simple command-line diary/journal application written in Go. Store and search your personal diary entries as timestamped YAML files.
+A simple command-line diary/journal application written in Go. Store and search your personal diary entries as date-stamped YAML files.
 
 ## Features
 
-- **Create entries**: Generate new diary entries with automatic timestamps
+- **Create entries**: Generate new diary entries with automatic dates
 - **Search entries**: Find entries by keywords with case-insensitive search
 - **YAML storage**: Human-readable YAML format for easy manual editing
 - **Tagging support**: Organize entries with tags (data structure ready)
@@ -36,7 +36,7 @@ make install
 diary new
 ```
 
-This creates a new YAML file in the entries directory with the current timestamp as the filename.
+This creates a new YAML file in the entries directory with the current date as the filename.
 
 ### Search diary entries
 
@@ -69,13 +69,13 @@ Update this path to your desired diary storage location.
 Diary entries are stored as YAML files with the following structure:
 
 ```yaml
-date: 2024-08-05 11:56:43
+date: 2024-08-05
 text: >-
   Your diary entry text goes here.
   Multiple lines are supported.
 ```
 
-The filename is automatically generated based on the creation timestamp (e.g., `2024-08-05 11:56:43.yml`).
+The filename is automatically generated based on the creation date (e.g., `2024-08-05.yml`).
 
 ## Project Structure
 
@@ -121,7 +121,7 @@ Create a new entry:
 
 ```bash
 $ diary new
-INFO[0000] Creating new diary entry for /Users/jack/git/diary/entries/2024-08-18 21:37:02.yml
+INFO[0000] Creating new diary entry for /Users/jack/git/diary/entries/2024-08-18.yml
 ```
 
 Search for entries about "decision-making":
@@ -130,7 +130,7 @@ Search for entries about "decision-making":
 $ diary search decision
 INFO[0000] Searching for entries matching ALL of: [decision]
 INFO[0000] Found 1 entries matching ALL of: [decision]
-INFO[0000] Entry Date: 2024-08-05 11:56:43
+INFO[0000] Entry Date: 2024-08-05
 Content:
 i needed to make a decision
 ```

@@ -70,7 +70,7 @@ func SearchDiaryEntries(entries []DiaryEntry, searchStrings []string) []DiaryEnt
 
 func NewDiaryEntry(tags []string, text string) DiaryEntry {
 	return DiaryEntry{
-		Date: time.Now().Format(time.DateTime),
+		Date: time.Now().Format(time.DateOnly),
 		Tags: tags,
 		Text: text,
 	}
@@ -87,6 +87,8 @@ func (d DiaryEntry) MarshalYAML() (any, error) {
 	return &yaml.Node{
 		Kind: yaml.MappingNode,
 		Content: []*yaml.Node{
+			{Kind: yaml.ScalarNode, Value: "date"},
+			{Kind: yaml.ScalarNode, Value: d.Date},
 			{Kind: yaml.ScalarNode, Value: "tags"},
 			{Kind: yaml.SequenceNode, Content: tagNodes},
 			{Kind: yaml.ScalarNode, Value: "text"},

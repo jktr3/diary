@@ -11,7 +11,7 @@ import (
 )
 
 func GenerateFileName(baseDir string) string {
-	return fmt.Sprintf("%s/%s.yml", baseDir, time.Now().Format(time.DateTime))
+	return fmt.Sprintf("%s/%s.yml", baseDir, time.Now().Format(time.DateOnly))
 }
 
 func WriteFile(filePath string, content diaryentry.DiaryEntry) error {
