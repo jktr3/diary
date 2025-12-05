@@ -4,16 +4,14 @@ import (
 	"fmt"
 	"log"
 	"os"
+	"path/filepath"
 	"strings"
 	"time"
-
-	"gopkg.in/yaml.v3"
 )
 
 type DiaryEntry struct {
-	Date string   `yaml:"date"`
-	Tags []string `yaml:"tags"`
-	Text string   `yaml:"text"`
+	Date string
+	Text string
 }
 
 func GetAllDiaryEntries(dir string) ([]DiaryEntry, error) {
@@ -25,7 +23,7 @@ func GetAllDiaryEntries(dir string) ([]DiaryEntry, error) {
 	}
 
 	for _, file := range files {
-		if file.IsDir() {
+		if file.IsDir() || !strings.HasSuffix(file.Name(), ".txt") {
 			continue
 		}
 
@@ -35,11 +33,10 @@ func GetAllDiaryEntries(dir string) ([]DiaryEntry, error) {
 			continue
 		}
 
-		var entry DiaryEntry
-		err = yaml.Unmarshal(data, &entry)
-		if err != nil {
-			log.Printf("Error unmarshaling file %s: %v", file.Name(), err)
-			continue
+		dateStr := strings.TrimSuffix(file.Name(), filepath.Ext(file.Name()))
+		entry := DiaryEntry{
+			Date: dateStr,
+			Text: string(data),
 		}
 
 		entries = append(entries, entry)
@@ -68,35 +65,9 @@ func SearchDiaryEntries(entries []DiaryEntry, searchStrings []string) []DiaryEnt
 	return matchingEntries
 }
 
-func NewDiaryEntry(tags []string, text string) DiaryEntry {
+func NewDiaryEntry(text string) DiaryEntry {
 	return DiaryEntry{
 		Date: time.Now().Format(time.DateOnly),
-		Tags: tags,
 		Text: text,
 	}
-}
-
-func (d DiaryEntry) MarshalYAML() (any, error) {
-	tagNodes := make([]*yaml.Node, len(d.Tags))
-	for i, tag := range d.Tags {
-		tagNodes[i] = &yaml.Node{
-			Kind:  yaml.ScalarNode,
-			Value: tag,
-		}
-	}
-	return &yaml.Node{
-		Kind: yaml.MappingNode,
-		Content: []*yaml.Node{
-			{Kind: yaml.ScalarNode, Value: "date"},
-			{Kind: yaml.ScalarNode, Value: d.Date},
-			{Kind: yaml.ScalarNode, Value: "tags"},
-			{Kind: yaml.SequenceNode, Content: tagNodes},
-			{Kind: yaml.ScalarNode, Value: "text"},
-			{
-				Kind:  yaml.ScalarNode,
-				Style: yaml.FoldedStyle,
-				Value: d.Text,
-			},
-		},
-	}, nil
 }
