@@ -28,6 +28,8 @@ func main() {
 	case "new":
 		commands.New()
 	case "open":
+		commands.OpenCode()
+	case "edit":
 		if len(os.Args) < MinRequiredOpenArgs {
 			log.Error("Please provide a date in YYYY-MM-DD format.")
 			return

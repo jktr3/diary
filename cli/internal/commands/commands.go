@@ -10,12 +10,22 @@ import (
 )
 
 const (
-	DiaryDir = "/Users/jack/git/diary/entries"
+	DiaryDir   = "/Users/jack/git/diary/entries"
+	ProjectDir = "/Users/jack/git/diary"
 )
 
 // openEditor opens the specified file in nano editor
 func openEditor(fileName string) error {
 	cmd := exec.Command("nano", fileName)
+	cmd.Stdin = os.Stdin
+	cmd.Stdout = os.Stdout
+	cmd.Stderr = os.Stderr
+	return cmd.Run()
+}
+
+// openCode opens the diary directory in VS Code
+func openCode() error {
+	cmd := exec.Command("code", ProjectDir)
 	cmd.Stdin = os.Stdin
 	cmd.Stdout = os.Stdout
 	cmd.Stderr = os.Stderr
@@ -40,6 +50,12 @@ func New() {
 	log.Infof("Creating new diary entry for %s", fName)
 
 	if err := openEditor(fName); err != nil {
+		log.Errorf("Failed to open editor: %v", err)
+	}
+}
+
+func OpenCode() {
+	if err := openCode(); err != nil {
 		log.Errorf("Failed to open editor: %v", err)
 	}
 }

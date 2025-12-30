@@ -78,7 +78,7 @@ def _filter_by_query(entries: list[dict[str, str]], query: str | None) -> list[d
     return [e for e in entries if query_lower in e["text"].lower()]
 
 
-def _format_entries(entries: list[dict[str, str]], max_entries: int = 10, max_text_length: int = 500) -> list[str]:
+def _format_entries(entries: list[dict[str, str]], max_entries: int = 10, max_text_length: int = 5000) -> list[str]:
     """Format entries for display."""
     results = []
     for entry in entries[:max_entries]:
